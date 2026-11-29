@@ -6,8 +6,8 @@ Everything in Aegis that says no: the policy engine, the injection filter, appro
 > Nothing runs from here yet. Today this code lives in `aegis/security/`, `aegis/agents/defender.py`, `aegis/agents/codeguard.py`, the audit functions in `aegis/store.py` and `config/policy.yaml` in aegis-war-room.
 
 Part of the Aegis family: [aegis-war-room](https://github.com/debanjan0212/aegis-war-room) (the orchestrator, and the family's front door) ·
-[aegis-infra](https://github.com/debanjan0212/aegis-infra) · [aegis-deploy](https://github.com/debanjan0212/aegis-deploy) ·
-[aegis-pipelines](https://github.com/debanjan0212/aegis-pipelines). How they fit together:
+[aegis-web](https://github.com/debanjan0212/aegis-web) (the sign-in console) · [aegis-infra](https://github.com/debanjan0212/aegis-infra) ·
+[aegis-deploy](https://github.com/debanjan0212/aegis-deploy) · [aegis-pipelines](https://github.com/debanjan0212/aegis-pipelines). How they fit together:
 [debanjan0212.github.io](https://debanjan0212.github.io/architecture/).
 
 ## When it starts
@@ -49,3 +49,5 @@ The orchestrator and the executor get every allow-or-refuse answer from this pac
 - The design, step by step: [BLUEPRINT §2.6](https://github.com/debanjan0212/aegis-war-room/blob/main/docs/BLUEPRINT.md#26-aegis-guard-the-defenders-home)
 - Where it fits and when: [ROADMAP](https://github.com/debanjan0212/aegis-war-room/blob/main/docs/ROADMAP.md)
 - The order the repositories are built in: [BLUEPRINT §3.1](https://github.com/debanjan0212/aegis-war-room/blob/main/docs/BLUEPRINT.md#31-the-order-to-build-in)
+
+MIT licence.
