@@ -1,0 +1,26 @@
+# What the agents are allowed to do. This file is the law: it is enforced in code (aegis_guard/policy.py),
+# before a person is asked and again right before a tool runs.
+#
+# The default is careful on purpose: every tool that reads is on, every tool that changes something is off.
+# To let an agent make a change, copy this file, switch the tool on, and list exactly what it may touch.
+# Check your copy before you deploy it:   aegis-guard validate my-policy.yaml
+#
+#   enabled   false or missing means the tool is refused
+#   risk      none, low, medium or high. Shown to the person who approves
+#   allow     argument name -> the only values it may take
+
+tools:
+  kubernetes.list_pods: { enabled: true }
+  kubernetes.pod_logs: { enabled: true }
+  kubernetes.list_events: { enabled: true }
+  kubernetes.list_deployments: { enabled: true }
+  argocd.list_applications: { enabled: true }
+
+  kubernetes.restart_deployment:
+    enabled: false
+    risk: medium
+    allow:
+      namespace: []        # list the namespaces an agent may restart things in
+
+# Names no change may touch, in any argument, even when the tool and the namespace are allowed.
+protected: [kube-system, kube-public, argocd, identity, console, default]
